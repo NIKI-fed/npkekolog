@@ -21,11 +21,34 @@
             <!-- Используем партиалы Vite + plugin -->
             <include file="partials/header_page.html"></include>
 
-            <section class="subsection">
+            <!-- <section class="subsection">
                 <div class="subsection__inner">
                     <h2>Электролизные установки</h2>
                     <div class="subsection__img">
                         <img src="/assets/images/equipment/equipment_1.jpg" alt="Электролизные установки">
+                    </div>
+                    
+                </div>
+            </section> -->
+
+            <!-- Главный экран страницы "Электролизные установки" -->
+            <section class="subsection">
+                <div class="subsection__inner">
+                    <h2>Электролизные установки</h2>
+
+                    <div class="electrolysis-hero">
+                        <div class="electrolysis-hero__bg">
+                            <img src="/assets/images/equipment/equipment_1.jpg" alt="Электролизные установки">
+                        </div>
+                        <div class="electrolysis-hero__content">
+                            <p class="electrolysis-hero__subtitle">Для водоканалов, промышленных предприятий и бассейнов</p>
+                            <ul class="electrolysis-hero__list">
+                                <li>Производительность от 1 до 500 кг/час активного хлора</li>
+                                <li>Подбор оборудования за 1 рабочий день</li>
+                                <li>Собственное производство в РФ</li>
+                            </ul>
+                            <button class="electrolysis-hero__btn" data-modal-open>Подобрать оборудование</button>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -40,16 +63,26 @@
                         <div class="subsection__common-text">
                             <p>Электролизные установки <strong>«ЭКВА»</strong> разработаны и производятся ООО&nbsp;«НПК&nbsp;ЭКОЛОГ». Оборудование работает по <a href="/technologies/disinfection.html" class="electrolysis__link">запатентованной рециркуляционной технологии электролиза</a>, защищённой патентом на изобретение № 2405066 и реализованной под собственным товарным знаком <strong>«ЭКВА»</strong>.</p>
                             <p>Установки предназначены для получения низкоконцентрированного гипохлорита натрия методом электролиза водного раствора поваренной соли. Получаемый реагент используется для обеззараживания питьевой и сточной воды для городских нужд, в системах водоподготовки плавательных бассейнов, на промышленных предприятиях.</p>
-                            <p>Производство электролизного установок полностью локализовано в России. Оборудование может быть адаптировано под индивидуальные требования заказчика.</p>
                         </div>    
                     </div>
                     <!-- КОНЕЦ уникального куска -->
                 </div>
             </section>
 
+            <!-- Блок УТП -->
+            <include file="partials/block_usp.html"></include>
+
+            <!-- Блок c информацией об установках -->
             <include file="partials/block_electrolysis.html"></include>
 
+            <!-- Блок "Как мы работаем?" -->
+            <include file="partials/block_process.html"></include>
 
+            <!-- Реализованные объекты -->
+            <include file="partials/block_cases.html"></include>
+
+            <!-- Блок "Что мы можем дополнительно поставить?" -->
+            <include file="partials/block_factors.html"></include>
 
             <!-- Форма перед футером "Не нашли подходящего оборудования" -->
             <include file="partials/form-footer.html"></include>

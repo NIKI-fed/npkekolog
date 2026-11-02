@@ -14,6 +14,8 @@ import './components/projects-render.js';
 import './components/patents-render.js';
 import './components/gallery-render.js';
 import './components/partners-render.js';
+import './components/cases-render.js';
+import './components/cases-slider.js';
 
 // ========== МОДУЛИ (требуют вызова) ==========
 import './modules/modal.js';

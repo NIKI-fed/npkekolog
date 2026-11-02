@@ -1,0 +1,137 @@
+@use '../base/variables' as *;
+
+// ============================================
+// БЛОК "КАК МЫ РАБОТАЕМ"
+// ============================================
+
+.process {
+    width: 100%;
+    background: $color-gray-light;
+    
+    &__container {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 60px 50px;
+    }
+    
+    &__title {
+        font-size: 28px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 48px;
+        position: relative;
+        display: inline-block;
+        width: 100%;
+        
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: $color-green;
+            border-radius: 2px;
+        }
+    }
+    
+    // Вертикальная цепочка
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+}
+
+// Шаг
+.process-step {
+    display: flex;
+    gap: 24px;
+    position: relative;
+    padding-bottom: 32px;
+
+    // Убираем отступ у последнего шага
+    &:last-child {
+        padding-bottom: 0;
+    }
+
+    // Линия между шагами (кроме последнего)
+    &:not(:last-child)::before {
+        content: '';
+        position: absolute;
+        top: 24px;
+        left: 11px;
+        width: 2px;
+        height: calc(100% + 24px);
+        background: rgba($color-green, 0.3);
+    }
+    
+    &__marker {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: $color-green;
+        border: 4px solid $color-white;
+        box-shadow: 0 0 0 2px $color-green;
+        position: relative;
+        z-index: 1;
+        margin-top: 4px;
+    }
+    
+    &__content {
+        flex: 1;
+    }
+    
+    &__title {
+        font-size: 18px;
+        font-weight: 700;
+        color: $color-header-footer;
+        margin-bottom: 6px;
+    }
+    
+    &__desc {
+        font-size: 15px;
+        line-height: 1.5;
+        color: $color-gray-dark;
+    }
+}
+
+// Адаптив
+@media (max-width: 768px) {
+    .process {
+        &__container {
+            padding: 40px 20px;
+        }
+        
+        &__title {
+            font-size: 24px;
+            margin-bottom: 32px;
+        }
+    }
+    
+    .process-step {
+        gap: 16px;
+        
+        &::before {
+            left: 9px;
+        }
+        
+        &__marker {
+            width: 20px;
+            height: 20px;
+            border-width: 3px;
+        }
+        
+        &__title {
+            font-size: 16px;
+        }
+        
+        &__desc {
+            font-size: 14px;
+        }
+    }
+}

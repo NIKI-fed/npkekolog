@@ -19,6 +19,7 @@ function renderProjects() {
                 <div class="projects__card-power">
                     <span>${item.power}</span> ${item.powerDesc}<br>
                     ${item.equipment}
+                    ${item.desc ? '<br>' + item.desc : ''}
                 </div>
                 <div class="projects__card-year">
                     <img src="/assets/icons/calendar.svg" alt="Год" class="projects__card-icon">

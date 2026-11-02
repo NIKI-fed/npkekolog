@@ -303,6 +303,113 @@
     }
 }
 
+.electrolysis-hero {
+    position: relative;
+    width: 100%;
+    min-height: 500px;
+    overflow: hidden;
+    border-radius: 20px;
+    margin: 20px 0;
+    display: flex;
+    // align-items: center;
+    
+    // Фоновое изображение
+    &__bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        
+        // Затемнение для читаемости текста
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                rgba($color-header-footer, 0.9) 0%,
+                rgba($color-header-footer, 0.1) 100%
+            );
+        }
+    }
+    
+    // Контент поверх картинки
+    &__content {
+        position: relative;
+        z-index: 1;
+        max-width: 700px;
+        padding: 60px 50px;
+        color: $color-white;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 60px;
+    }
+    
+    &__subtitle {
+        font-size: 24px;
+        font-weight: 600;
+        color: rgba($color-white, 0.95);
+        max-width: 600px;
+    }
+    
+    &__list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        
+        li {
+            font-size: 20px;
+            color: rgba($color-white, 0.9);
+            padding-left: 24px;
+            position: relative;
+            
+            &::before {
+                content: '✓';
+                position: absolute;
+                left: 0;
+                color: $color-accent;
+                font-weight: 700;
+            }
+        }
+    }
+    
+    &__btn {
+        display: inline-block;
+        width: 300px;
+        background: $color-accent;
+        color: $color-white;
+        border: none;
+        border-radius: 40px;
+        padding: 16px 20px;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: $font-family;
+        
+        &:hover {
+            background: rgba($color-accent, 0.85);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+    }
+}
+
 // Адаптив
 @media (max-width: 1200px) {
     .factor {
