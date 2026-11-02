@@ -1,22 +1,9 @@
 <?php
 // ============================================
-// ОБРАБОТЧИК ФОРМ ДЛЯ ОТПРАВКИ ПИСЕМ
+// ОБРАБОТЧИК ФОРМ (ЧЕРЕЗ mail())
 // ============================================
 
-// ===== ЗАГРУЖАЕМ ПЕРЕМЕННЫЕ ОКРУЖЕНИЯ ИЗ .env =====
-$envFile = dirname(__DIR__) . '/.env'; // Файл на уровень выше (в /www/npkekolog/)
-if (file_exists($envFile)) {
-    $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-    foreach ($lines as $line) {
-        if (strpos($line, '=') !== false && strpos($line, '#') !== 0) {
-            list($key, $value) = explode('=', $line, 2);
-            putenv(trim($key) . '=' . trim($value));
-        }
-    }
-}
-
-// Получаем пароль из переменной окружения
-$smtpPassword = getenv('SMTP_PASSWORD') ?: '';
+$to_email = 'info@npkekolog.ru'; // Куда приходят письма
 
 // Функция валидации
 function getPostValue($key) {
@@ -30,6 +17,7 @@ $phone = getPostValue('phone');
 $email = getPostValue('email');
 $task = getPostValue('task');
 
+// Проверки
 if (empty($name) || empty($phone)) {
     echo json_encode(['success' => false, 'message' => 'Заполните обязательные поля']);
     exit;
@@ -40,6 +28,7 @@ if (!empty($email) && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
+// Тема письма
 switch ($form_type) {
     case 'callback-form':
         $subject = 'Новая заявка с сайта (модальная форма)';
@@ -57,7 +46,7 @@ $html = '<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <style>
-        body { font-family: Arial, sans-serif; line-height: 1.0; color: #333; }
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
         .header { background: #006259; padding: 20px; color: white; text-align: center; }
         .content { padding: 20px; }
         .field { margin-bottom: 5px; }
@@ -83,6 +72,7 @@ $html = '<!DOCTYPE html>
 </body>
 </html>';
 
+// Альтернативный текст (для почтовых клиентов без HTML)
 $text = "Новая заявка с сайта npkekolog.ru\n\n";
 $text .= "Форма: {$form_type}\n";
 $text .= "Страница: {$page_url}\n";
@@ -91,42 +81,19 @@ $text .= "Телефон: {$phone}\n";
 $text .= "Email: {$email}\n";
 if ($task) $text .= "Задача: {$task}\n";
 
-// ===== ОТПРАВКА ЧЕРЕЗ SMTP VK WorkMail (с паролем из переменной окружения) =====
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
+// Заголовки письма
+$headers = [
+    'MIME-Version: 1.0',
+    'Content-type: text/html; charset=utf-8',
+    'From: Сайт НПК ЭКОЛОГ <noreply@npkekolog.ru>',
+    'Reply-To: ' . (!empty($email) ? $email : $to_email),
+    'X-Mailer: PHP/' . phpversion()
+];
 
-require_once __DIR__ . '/PHPMailer/PHPMailer.php';
-require_once __DIR__ . '/PHPMailer/Exception.php';
-require_once __DIR__ . '/PHPMailer/SMTP.php';
-
-try {
-    $mail = new PHPMailer(true);
-    
-    $mail->isSMTP();
-    $mail->Host       = 'smtp.mail.ru';
-    $mail->SMTPAuth   = true;
-    $mail->Username   = 'info@npkekolog.ru';
-    $mail->Password   = $smtpPassword;          // ← пароль из переменной окружения
-    $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-    $mail->Port       = 465;
-    
-    $mail->setFrom('info@npkekolog.ru', 'НПК ЭКОЛОГ');
-    $mail->addAddress('info@npkekolog.ru', 'НПК ЭКОЛОГ');
-    
-    if (!empty($email)) {
-        $mail->addReplyTo($email, $name);
-    }
-    
-    $mail->isHTML(true);
-    $mail->CharSet = 'UTF-8';
-    $mail->Subject = $subject;
-    $mail->Body    = $html;
-    $mail->AltBody = $text;
-    
-    $mail->send();
+// Отправка
+if (mail($to_email, $subject, $html, implode("\r\n", $headers))) {
     echo json_encode(['success' => true, 'message' => 'Сообщение отправлено']);
-    
-} catch (Exception $e) {
-    echo json_encode(['success' => false, 'message' => 'Ошибка при отправке: ' . $mail->ErrorInfo]);
+} else {
+    echo json_encode(['success' => false, 'message' => 'Ошибка при отправке']);
 }
 ?>
