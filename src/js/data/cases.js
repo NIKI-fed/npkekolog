@@ -76,7 +76,8 @@ export const cases = [
         desc: 'Крупнейшая станция обеззараживания воды на Северном Кавказе',
         images: [
             '/assets/images/projects/2017_dagestan/dag_1.jpg',
-            '/assets/images/projects/2017_dagestan/dag_2.jpg'
+            '/assets/images/projects/2017_dagestan/dag_2.jpg',
+            '/assets/images/projects/2017_dagestan/dag_3.jpg'
         ]
     }
 ];
