@@ -1,5 +1,5 @@
 // ============================================
-// ДАННЫЕ ДЛЯ КЕЙСОВ (3 объекта на странице электролиза)
+// ДАННЫЕ ДЛЯ КЕЙСОВ с фотографиями (3 объекта на странице электролиза)
 // ============================================
 
 export const cases = [
@@ -78,6 +78,20 @@ export const cases = [
             '/assets/images/projects/2017_dagestan/dag_1.jpg',
             '/assets/images/projects/2017_dagestan/dag_2.jpg',
             '/assets/images/projects/2017_dagestan/dag_3.jpg'
+        ]
+    },
+    {
+        id: 6,
+        object: 'Водоканал г. Большой Камень',
+        location: 'Приморский Край, г. Большой Камень',
+        year: 2023,
+        power: '480 кг/сутки',
+        powerDesc: 'эквивалента активного хлора в гипохлорите',
+        equipment: '2 электролизные установки ЭКВА-10',
+        desc: '',
+        images: [
+            '/assets/images/projects/2023_bk/bk_1.jpg',
+            '/assets/images/projects/2023_bk/bk_2.jpg'
         ]
     }
 ];
