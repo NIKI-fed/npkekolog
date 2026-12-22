@@ -37,6 +37,9 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Защита от ботов: добавляем скрытый импут, люди его не видят, а боты — видят и заполняют). Если в PHP это поле приходит заполненным, значит, это бот, и письмо отправлять не нужно-->
+                <input type="text" name="website" style="display: none;" tabindex="-1" autocomplete="off"> 
                 
                 <div class="form-footer__footer">
                     <button type="submit" class="form-footer__btn">ОТПРАВИТЬ</button>

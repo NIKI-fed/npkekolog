@@ -8,9 +8,12 @@
             <h3>Подобрать оборудование</h3>
             <p>Оставьте контакты — мы перезвоним и ответим на все вопросы</p>
             <form id="callback-form">
-                <input type="text" name="name" placeholder="Ваше имя" required>
-                <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required>
+                <input type="text" name="name" placeholder="Ваше имя*" required>
+                <input type="tel" name="phone" placeholder="+7 (___) ___-__-__*" required>
                 <input type="email" name="email" placeholder="email (необязательно)">
+                
+                <!-- Защита от ботов: добавляем скрытый импут, люди его не видят, а боты — видят и заполняют). Если в PHP это поле приходит заполненным, значит, это бот, и письмо отправлять не нужно-->
+                <input type="text" name="website" style="display: none;" tabindex="-1" autocomplete="off"> 
                 
                 <div class="form-checkbox">
                     <input type="checkbox" id="form-consent" required>

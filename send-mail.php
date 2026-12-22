@@ -28,6 +28,14 @@ if (!empty($email) && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
+// Ловушка для ботов
+$website = getPostValue('website');
+if (!empty($website)) {
+    // Это бот, выходим молча, имитируя успех
+    echo json_encode(['success' => true, 'message' => 'Сообщение отправлено']);
+    exit;
+}
+
 // Тема письма
 switch ($form_type) {
     case 'callback-form':
