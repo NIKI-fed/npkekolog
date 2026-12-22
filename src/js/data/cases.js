@@ -63,6 +63,9 @@ export const cases = [
         desc: '',
         images: [
             '/assets/images/projects/2023_kazachiy/kaz_1.jpg',
+            '/assets/images/projects/2023_kazachiy/kaz_2.jpg',
+            '/assets/images/projects/2023_kazachiy/kaz_3.jpg',
+            '/assets/images/projects/2023_kazachiy/kaz_4.jpg',
         ]
     },
     {
