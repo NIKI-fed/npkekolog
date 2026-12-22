@@ -1,5 +1,16 @@
 export const projects = [
     {
+        id: 18,
+        img: '/assets/images/projects/boldino.png',
+        alt: 'Герб Болдино',
+        object: 'КОС с. Большое Болдино, Нижегородская область',
+        power: '10 кг в сутки',
+        powerDesc: 'эквивалента активного хлора в гипохлорите',
+        desc: '',
+        equipment: '1 электролизная установка ЭКВА-05',
+        year: 2026
+    },
+    {
         id: 17,
         img: '/assets/images/projects/vladivostok.png',
         alt: 'Герб Владивостока',
