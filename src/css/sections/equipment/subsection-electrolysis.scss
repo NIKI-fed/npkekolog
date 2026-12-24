@@ -348,6 +348,7 @@
     
     // Контент поверх картинки
     &__content {
+        margin: auto;
         position: relative;
         z-index: 1;
         max-width: 100%;
@@ -364,6 +365,7 @@
         font-weight: 600;
         color: rgba($color-white, 0.95);
         max-width: 600px;
+        text-align: center;
     }
     
     &__list {
@@ -390,12 +392,13 @@
     
     &__btn {
         display: inline-block;
-        width: 100%;
+        margin: auto;
+        // width: 500px;
         background: $color-accent;
         color: $color-white;
         border: none;
         border-radius: 40px;
-        padding: 16px 20px;
+        padding: 16px 30px;
         font-size: clamp(1rem, 0.68rem + 1.43vw, 1.125rem);
         font-weight: 600;
         cursor: pointer;
